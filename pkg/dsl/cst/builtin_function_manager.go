@@ -1500,7 +1500,7 @@ Leaves non-numbers as-is.`,
 			help: `Formats integer nanoseconds since epoch as GMT timestamp with year-month-date.
 Leaves non-numbers as-is.`,
 			examples: []string{
-				`sec2gmtdate(1440768801700000000) = "2015-08-28".`,
+				`nsec2gmtdate(1440768801700000000) = "2015-08-28".`,
 			},
 			unaryFunc: bifs.BIF_nsec2gmtdate,
 		},
@@ -2329,7 +2329,7 @@ The first argument is a map, and the second argument is the flatten separator.  
 See "Flatten/unflatten: converting between JSON and tabular formats" at ` + lib.DOC_URL + ` for more
 information.`,
 			examples: []string{
-				`unflatten({"a.b.c" : 4}, ".") is {"a": "b": { "c": 4 }}.`,
+				`unflatten({"a.b.c" : 4}, ".") is {"a": {"b": {"c": 4}}}.`,
 			},
 			binaryFunc: bifs.BIF_unflatten,
 		},
@@ -2509,7 +2509,7 @@ argument is a function, then for arrays it should take two arguments a and b, re
 bk, and bv, again returning < 0, 0, or
 > 0, using a and b's keys and values.`,
 			examples: []string{
-				`Default sorting: sort([3,"A",1,"B",22]) returns [1, 3, 20, "A", "B"].`,
+				`Default sorting: sort([3,"A",1,"B",22]) returns [1, 3, 22, "A", "B"].`,
 				`  Note that this is numbers before strings.`,
 				`Default sorting: sort(["E","a","c","B","d"]) returns ["B", "E", "a", "c", "d"].`,
 				`  Note that this is uppercase before lowercase.`,

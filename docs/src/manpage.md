@@ -3250,7 +3250,7 @@ This is simply a copy of what you should see on running `man mlr` at a command p
    1mnsec2gmtdate0m
         (class=time #args=1) Formats integer nanoseconds since epoch as GMT timestamp with year-month-date. Leaves non-numbers as-is.
        Example:
-       sec2gmtdate(1440768801700000000) = "2015-08-28".
+       nsec2gmtdate(1440768801700000000) = "2015-08-28".
 
    1mnsec2localdate0m
         (class=time #args=1,2) Formats integer nanoseconds since epoch as local timestamp with year-month-date. Leaves non-numbers as-is. Consults $TZ environment variable unless second argument is supplied.
@@ -3438,7 +3438,7 @@ This is simply a copy of what you should see on running `man mlr` at a command p
    1msort0m
         (class=higher-order-functions #args=1-2) Given a map or array as first argument and string flags or function as optional second argument, returns a sorted copy of the input. With one argument, sorts array elements with numbers first numerically and then strings lexically, and map elements likewise by map keys. If the second argument is a string, it can contain any of "f" for lexical ("n" is for the above default), "c" for case-folded lexical, or "t" for natural sort order. An additional "r" in that string is for reverse. An additional "v" in that string means sort maps by value, rather than by key. If the second argument is a function, then for arrays it should take two arguments a and b, returning &lt; 0, 0, or &gt; 0 as a &lt; b, a == b, or a &gt; b respectively; for maps the function should take four arguments ak, av, bk, and bv, again returning &lt; 0, 0, or &gt; 0, using a and b's keys and values.
        Examples:
-       Default sorting: sort([3,"A",1,"B",22]) returns [1, 3, 20, "A", "B"].
+       Default sorting: sort([3,"A",1,"B",22]) returns [1, 3, 22, "A", "B"].
          Note that this is numbers before strings.
        Default sorting: sort(["E","a","c","B","d"]) returns ["B", "E", "a", "c", "d"].
          Note that this is uppercase before lowercase.
@@ -3689,7 +3689,7 @@ This is simply a copy of what you should see on running `man mlr` at a command p
    1munflatten0m
         (class=collections #args=2) Reverses flatten. Useful for nested JSON-like structures for non-JSON file formats like CSV. The first argument is a map, and the second argument is the flatten separator. See also arrayify. See "Flatten/unflatten: converting between JSON and tabular formats" at https://miller.readthedocs.io for more information.
        Example:
-       unflatten({"a.b.c" : 4}, ".") is {"a": "b": { "c": 4 }}.
+       unflatten({"a.b.c" : 4}, ".") is {"a": {"b": {"c": 4}}}.
 
    1munformat0m
         (class=string #args=2) Using first argument as format string, unpacks second argument into an array of matches, with type-inference. On non-match, returns error -- use is_error() to check.

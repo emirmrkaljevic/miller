@@ -495,7 +495,7 @@ mapsum  (class=collections #args=variadic) With 0 args, returns empty map. With 
 <pre class="pre-non-highlight-non-pair">
 unflatten  (class=collections #args=2) Reverses flatten. Useful for nested JSON-like structures for non-JSON file formats like CSV. The first argument is a map, and the second argument is the flatten separator. See also arrayify. See "Flatten/unflatten: converting between JSON and tabular formats" at https://miller.readthedocs.io for more information.
 Example:
-unflatten({"a.b.c" : 4}, ".") is {"a": "b": { "c": 4 }}.
+unflatten({"a.b.c" : 4}, ".") is {"a": {"b": {"c": 4}}}.
 </pre>
 
 ## Conversion functions
@@ -732,7 +732,7 @@ Map example: select({"a":1, "b":3, "c":5}, func(k,v) {return v >= 3}) returns {"
 <pre class="pre-non-highlight-non-pair">
 sort  (class=higher-order-functions #args=1-2) Given a map or array as first argument and string flags or function as optional second argument, returns a sorted copy of the input. With one argument, sorts array elements with numbers first numerically and then strings lexically, and map elements likewise by map keys. If the second argument is a string, it can contain any of "f" for lexical ("n" is for the above default), "c" for case-folded lexical, or "t" for natural sort order. An additional "r" in that string is for reverse. An additional "v" in that string means sort maps by value, rather than by key. If the second argument is a function, then for arrays it should take two arguments a and b, returning < 0, 0, or > 0 as a < b, a == b, or a > b respectively; for maps the function should take four arguments ak, av, bk, and bv, again returning < 0, 0, or > 0, using a and b's keys and values.
 Examples:
-Default sorting: sort([3,"A",1,"B",22]) returns [1, 3, 20, "A", "B"].
+Default sorting: sort([3,"A",1,"B",22]) returns [1, 3, 22, "A", "B"].
   Note that this is numbers before strings.
 Default sorting: sort(["E","a","c","B","d"]) returns ["B", "E", "a", "c", "d"].
   Note that this is uppercase before lowercase.
@@ -1700,7 +1700,7 @@ nsec2gmt(1234567890123456789, 6) = "2009-02-13T23:31:30.123456Z"
 <pre class="pre-non-highlight-non-pair">
 nsec2gmtdate  (class=time #args=1) Formats integer nanoseconds since epoch as GMT timestamp with year-month-date. Leaves non-numbers as-is.
 Example:
-sec2gmtdate(1440768801700000000) = "2015-08-28".
+nsec2gmtdate(1440768801700000000) = "2015-08-28".
 </pre>
 
 
